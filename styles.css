@@ -1,0 +1,331 @@
+/* Reset básico */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Eliminar scrollbars de todo el documento */
+html, body {
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #51c4e4, #3498db);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    margin: 0;
+}
+
+.container {
+    max-width: 900px;
+    width: 100%;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    padding: 25px 20px;
+    text-align: center;
+    max-height: 98vh;
+    overflow: hidden;
+}
+
+#audio {
+    display: none;
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+h2 {
+    margin-bottom: 18px;
+    color: #2c3e50;
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+p {
+    font-weight: bold;
+    color: #c0392b;
+    font-style: italic;
+    margin-top: 20px;
+    font-size: 0.85rem;
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+    max-height: 300px;
+    overflow: hidden;
+}
+
+.name-inputs input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #3498db;
+    border-radius: 8px;
+    font-size: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.name-inputs input:focus {
+    outline: none;
+    border-color: #2980b9;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+.name-inputs button {
+    padding: 10px 22px;
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(46, 204, 113, 0.3);
+}
+
+.name-inputs button:hover {
+    background: linear-gradient(135deg, #27ae60, #219653);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(46, 204, 113, 0.4);
+}
+
+.name-inputs button:active {
+    transform: translateY(1px);
+}
+
+#quantityInput {
+    width: 120px;
+    padding: 10px;
+    border: 2px solid #3498db;
+    border-radius: 8px;
+    font-size: 15px;
+    text-align: center;
+    margin-right: 10px;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+}
+
+#quantityInput:focus {
+    outline: none;
+    border-color: #2980b9;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+#quantityContainer {
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#generateInputsBtn {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    border: none;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+}
+
+#generateInputsBtn:hover {
+    background: linear-gradient(135deg, #2980b9, #2573a7);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(52, 152, 219, 0.4);
+}
+
+#generateInputsBtn:active {
+    transform: translateY(1px);
+}
+
+/* Contenedor de la rueda */
+.wheel-container {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+/* Diseño de la rueda */
+#wheelCanvas {
+    margin-bottom: 0;
+    border-radius: 50%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    width: 80vw;
+    height: 80vw;
+    max-width: 450px;
+    max-height: 450px;
+    background: white;
+}
+
+/* Botón Girar */
+#wheelCanvas + button {
+    padding: 12px 40px;
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    border: none;
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 75%;
+    max-width: 240px;
+    margin: 0 auto;
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+}
+
+#wheelCanvas + button:hover {
+    background: linear-gradient(135deg, #c0392b, #a93226);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(231, 76, 60, 0.5);
+}
+
+#wheelCanvas + button:active {
+    transform: translateY(1px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px 15px;
+        border-radius: 14px;
+    }
+    
+    h1 {
+        font-size: 1.7rem;
+    }
+    
+    h2 {
+        font-size: 1.1rem;
+    }
+    
+    .input-grid {
+        grid-template-columns: 1fr;
+        max-height: 250px;
+    }
+    
+    #quantityInput {
+        width: 100px;
+        font-size: 14px;
+    }
+    
+    .name-inputs button,
+    #wheelCanvas + button {
+        width: 100%;
+        font-size: 16px;
+    }
+    
+    #wheelCanvas {
+        width: 85vw;
+        height: 85vw;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 5px;
+    }
+    
+    .container {
+        padding: 15px 10px;
+        border-radius: 12px;
+        max-height: 99vh;
+    }
+    
+    h1 {
+        font-size: 1.4rem;
+        margin-bottom: 6px;
+    }
+    
+    h2 {
+        font-size: 1rem;
+        margin-bottom: 12px;
+    }
+    
+    #quantityContainer {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    #quantityInput {
+        width: 100%;
+        max-width: 180px;
+        margin-right: 0;
+        font-size: 15px;
+    }
+    
+    .input-grid {
+        gap: 10px;
+        max-height: 200px;
+    }
+    
+    .name-inputs input {
+        padding: 8px;
+        font-size: 14px;
+    }
+    
+    .name-inputs button {
+        width: 100%;
+        padding: 9px;
+        font-size: 15px;
+    }
+    
+    #wheelCanvas {
+        width: 92vw;
+        height: 92vw;
+        max-width: 380px;
+    }
+    
+    #wheelCanvas + button {
+        width: 90%;
+        padding: 11px 35px;
+        font-size: 17px;
+    }
+    
+    p {
+        font-size: 0.8rem;
+        margin-top: 15px;
+    }
+}
+
+@media (max-width: 360px) {
+    h1 {
+        font-size: 1.3rem;
+    }
+    
+    h2 {
+        font-size: 0.95rem;
+    }
+    
+    #wheelCanvas + button {
+        font-size: 16px;
+        padding: 10px 30px;
+    }
+    
+    p {
+        font-size: 0.75rem;
+    }
+}
